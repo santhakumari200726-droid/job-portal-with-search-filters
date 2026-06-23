@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Job Portal - Multi Jobs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+/* HEADER */
+header{
+background:#1e293b;
+padding:20px;
+text-align:center;
+font-size:26px;
+font-weight:bold;
+}
+
+/* SEARCH */
+.search{
+text-align:center;
+padding:15px;
+}
+
+input,select{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:8px;
+outline:none;
+}
+
+/* GRID */
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:15px;
+padding:20px;
+}
+
+/* CARD */
+.card{
+background:#1e293b;
+padding:15px;
+border-radius:12px;
+border:1px solid #334155;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:#38bdf8;
+}
+
+.badge{
+background:#38bdf8;
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+display:inline-block;
+margin-top:5px;
+}
+
+/* BUTTON */
+button{
+padding:7px 10px;
+margin:5px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.apply{background:#22c55e;}
+.save{background:#f59e0b;}
+
+/* FORM */
+.form{
+background:#111827;
+padding:15px;
+margin:10px;
+border-radius:10px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+💼 JOB PORTAL - ALL LOCATIONS
+</header>
+
+<!-- SEARCH -->
+<div class="search">
+<input id="search" onkeyup="searchJob()" placeholder="Search job...">
+<select id="filter" onchange="filterJob()">
+<option value="all">All Types</option>
+<option>Developer</option>
+<option>Designer</option>
+<option>Analyst</option>
+<option>Tester</option>
+</select>
+</div>
+
+<!-- ADD JOB -->
+<div class="form">
+<h3>Add Job (Admin Demo)</h3>
+<input id="title" placeholder="Job Title">
+<input id="company" placeholder="Company">
+<input id="location" placeholder="Location">
+<select id="type">
+<option>Developer</option>
+<option>Designer</option>
+<option>Analyst</option>
+<option>Tester</option>
+</select>
+<button onclick="addJob()">Add Job</button>
+</div>
+
+<!-- JOB LIST -->
+<div class="container" id="jobList"></div>
+
+<script>
+
+/* 🔥 MANY JOBS DATA */
+let jobs = [
+{title:"Frontend Developer",company:"TCS",location:"Chennai",type:"Developer"},
+{title:"Backend Developer",company:"Infosys",location:"Bangalore",type:"Developer"},
+{title:"Full Stack Developer",company:"Zoho",location:"Coimbatore",type:"Developer"},
+{title:"UI Designer",company:"Google",location:"Hyderabad",type:"Designer"},
+{title:"UX Designer",company:"Adobe",location:"Mumbai",type:"Designer"},
+{title:"Data Analyst",company:"Amazon",location:"Chennai",type:"Analyst"},
+{title:"Business Analyst",company:"Capgemini",location:"Pune",type:"Analyst"},
+{title:"Software Tester",company:"Wipro",location:"Delhi",type:"Tester"},
+{title:"Automation Tester",company:"IBM",location:"Bangalore",type:"Tester"},
+{title:"Web Developer",company:"HCL",location:"Chennai",type:"Developer"},
+{title:"App Developer",company:"Tech Mahindra",location:"Hyderabad",type:"Developer"},
+{title:"System Analyst",company:"Deloitte",location:"Mumbai",type:"Analyst"}
+];
+
+/* RENDER */
+function render(){
+let box=document.getElementById("jobList");
+box.innerHTML="";
+
+jobs.forEach((j,i)=>{
+box.innerHTML+=`
+<div class="card">
+<h3>${j.title}</h3>
+<p>🏢 ${j.company}</p>
+<p>📍 ${j.location}</p>
+
+<span class="badge">${j.type}</span>
+
+<br><br>
+
+<button class="apply" onclick="applyJob()">Apply</button>
+<button class="save" onclick="saveJob('${j.title}')">Save</button>
+<button onclick="deleteJob(${i})">Delete</button>
+</div>
+`;
+});
+}
+
+/* ADD JOB */
+function addJob(){
+let t=document.getElementById("title").value;
+let c=document.getElementById("company").value;
+let l=document.getElementById("location").value;
+let ty=document.getElementById("type").value;
+
+jobs.push({title:t,company:c,location:l,type:ty});
+render();
+}
+
+/* DELETE */
+function deleteJob(i){
+jobs.splice(i,1);
+render();
+}
+
+/* APPLY */
+function applyJob(){
+alert("Application Sent Successfully 🎉");
+}
+
+/* SAVE */
+function saveJob(name){
+alert(name+" Saved ⭐");
+}
+
+/* SEARCH */
+function searchJob(){
+let val=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(val)?"block":"none";
+});
+}
+
+/* FILTER */
+function filterJob(){
+let val=document.getElementById("filter").value;
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(c=>{
+if(val==="all" || c.innerText.includes(val)){
+c.style.display="block";
+}else{
+c.style.display="none";
+}
+});
+}
+
+/* INIT */
+render();
+</script>
+
+</body>
+</html>
